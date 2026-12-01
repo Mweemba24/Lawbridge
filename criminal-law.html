@@ -1,0 +1,275 @@
+
+<script>
+const course = [
+  {
+    title: "Introduction to Criminal Law",
+    topics: [
+      "Characteristics of Criminal Law",
+      "Criminal Offence",
+      "Purpose of Criminal Law",
+      "Functions of Criminal Law",
+      "Elements of a Crime"
+    ]
+  },
+  {
+    title: "Courts and Their Jurisdiction",
+    topics: [
+      "Subordinate Court",
+      "High Court",
+      "Court of Appeal",
+      "Supreme Court"
+    ]
+  },
+  {
+    title: "Defences in Criminal Law",
+    topics: [
+      "Insanity", "Diminished Responsibility", "Consent",
+      "Mistake", "Intoxication", "Duress", "Provocation",
+      "Necessity", "Coercion"
+    ]
+  },
+  {
+    title: "Preliminary Offences",
+    topics: [
+      "Attempts", "Conspiracy", "Joint Unlawful Enterprise",
+      "Principal Offender", "Secondary Offender"
+    ]
+  },
+  {
+    title: "Offences Against the Person",
+    topics: [
+      "Assault", "Battery", "Grievous Harm", "Unlawful Wounding",
+      "Homicide", "Murder", "Manslaughter", "Infanticide"
+    ]
+  },
+  {
+    title: "Sexual Offences",
+    topics: [
+      "Rape", "Indecent Assault", "Defilement", "Child Pornography"
+    ]
+  },
+  {
+    title: "Offences Against Property",
+    topics: [
+      "Theft", "Theft by Servant", "False Pretences",
+      "Obtaining Pecuniary Advantage by False Pretences",
+      "Robbery", "Aggravated Robbery",
+      "Burglary and House Breaking", "Stolen Property"
+    ]
+  },
+  {
+    title: "Offences Against Public Order",
+    topics: [
+      "Treason", "Misprision of Treason", "Treason Felony",
+      "Sedition", "Promoting Tribal Wars", "Inciting to Mutiny",
+      "Unlawful Assembly and Riots"
+    ]
+  }
+];
+
+let currentTopic = null;
+let currentTab = "overview";
+let allTopics = [];
+
+course.forEach((module, moduleIndex) => {
+  module.topics.forEach(topic => {
+    allTopics.push({
+      topic: topic,
+      module: module.title,
+      moduleIndex: moduleIndex
+    });
+  });
+});
+
+function renderModules(filter = "") {
+  const modulesBox = document.getElementById("modules");
+
+  if (!modulesBox) {
+    console.error("The modules container was not found.");
+    return;
+  }
+
+  modulesBox.innerHTML = "";
+  let found = 0;
+
+  course.forEach((module, index) => {
+    const topics = module.topics.filter(topic =>
+      topic.toLowerCase().includes(filter.toLowerCase()) ||
+      module.title.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    if (topics.length === 0) return;
+
+    found++;
+
+    const card = document.createElement("article");
+    card.className = "module" + (filter ? " open" : "");
+
+    const head = document.createElement("div");
+    head.className = "module-head";
+
+    head.innerHTML = `
+      <div class="module-number">${String(index + 1).padStart(2, "0")}</div>
+      <div>
+        <h3>${module.title}</h3>
+        <small>${module.topics.length} topics</small>
+      </div>
+      <div class="arrow">⌄</div>
+    `;
+
+    const list = document.createElement("div");
+    list.className = "topics";
+
+    topics.forEach(topic => {
+      const button = document.createElement("button");
+      button.className = "topic";
+      button.textContent = topic + " →";
+
+      button.addEventListener("click", () => {
+        window.openTopic(topic);
+      });
+
+      list.appendChild(button);
+    });
+
+    head.addEventListener("click", () => {
+      card.classList.toggle("open");
+    });
+
+    card.append(head, list);
+    modulesBox.appendChild(card);
+  });
+
+  if (found === 0) {
+    modulesBox.innerHTML = '<div class="empty">No matching topics found.</div>';
+  }
+}
+
+window.openTopic = function(topic) {
+  currentTopic = allTopics.findIndex(item => item.topic === topic);
+
+  if (currentTopic === -1) return;
+
+  currentTab = "overview";
+  updateStudy();
+
+  document.getElementById("study").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+};
+
+window.changeTab = function(tab, button) {
+  currentTab = tab;
+
+  document.querySelectorAll(".study-tab").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  updateStudyContent();
+};
+
+function updateStudy() {
+  if (currentTopic === null) return;
+
+  const item = allTopics[currentTopic];
+
+  document.getElementById("topic-title").textContent = item.topic;
+
+  document.getElementById("topic-description").textContent =
+    "Criminal Law – LLB 112 | " + item.module;
+
+  document.querySelectorAll(".study-tab").forEach(button => {
+    const tab = button.textContent.trim().toLowerCase();
+
+    button.classList.toggle(
+      "active",
+      tab === (
+        currentTab === "notes" ? "lecture notes" :
+        currentTab === "cases" ? "case law" :
+        currentTab === "law" ? "legislation" :
+        currentTab === "quiz" ? "assessment" :
+        "overview"
+      )
+    );
+  });
+
+  updateStudyContent();
+
+  document.getElementById("previous-topic").disabled =
+    currentTopic === 0;
+
+  document.getElementById("next-topic").disabled =
+    currentTopic === allTopics.length - 1;
+}
+
+function updateStudyContent() {
+  if (currentTopic === null) return;
+
+  const item = allTopics[currentTopic];
+  const content = document.getElementById("study-content");
+
+  const sections = {
+    overview: `
+      <h3>Topic Overview</h3>
+      <p>Welcome to the study area for <strong>${item.topic}</strong>.</p>
+      <p>This topic forms part of ${item.module} in the LLB 112 Criminal Law course.</p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Understand the meaning of the topic.</li>
+        <li>Identify the applicable legal principles.</li>
+        <li>Explain how the law applies to practical situations.</li>
+        <li>Identify relevant Zambian legal authorities.</li>
+      </ul>
+    `,
+    notes: `
+      <h3>Lecture Notes</h3>
+      <p>Detailed lecture notes for <strong>${item.topic}</strong> will be developed here.</p>
+      <p>They will include definitions, explanations, legal principles, examples and academic discussion.</p>
+    `,
+    cases: `
+      <h3>Case Law</h3>
+      <p>Verified Zambian judicial decisions relating to ${item.topic} will be presented here.</p>
+      <p>Each case will include its citation, material facts, legal issue, decision and legal principle.</p>
+    `,
+    law: `
+      <h3>Relevant Legislation</h3>
+      <p>The applicable Zambian legislation for ${item.topic} will be listed here.</p>
+      <p>Each entry will identify the relevant Act, section and legal rule.</p>
+    `,
+    quiz: `
+      <h3>Test Your Understanding</h3>
+      <p>Revision questions for ${item.topic} will be added here.</p>
+      <p>These will include multiple-choice questions, short-answer questions and problem-based questions.</p>
+    `
+  };
+
+  content.innerHTML = sections[currentTab] || sections.overview;
+}
+
+window.moveTopic = function(direction) {
+  if (currentTopic === null) return;
+
+  const next = currentTopic + direction;
+
+  if (next < 0 || next >= allTopics.length) return;
+
+  currentTopic = next;
+  currentTab = "overview";
+  updateStudy();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const search = document.getElementById("search");
+
+  if (search) {
+    search.addEventListener("input", event => {
+      renderModules(event.target.value.trim());
+    });
+  }
+
+  renderModules();
+});
+</script>

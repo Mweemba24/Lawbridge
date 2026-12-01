@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAWBRIDGE ZAMBIA | Criminal Law</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#24344b;line-height:1.6}
+header{background:#10233f;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:#e7b84b}
+header a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(120deg,#10233f,#1765a5);color:white;padding:55px 7%}
+.hero .tag{color:#f2c65e;font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:36px;margin:12px 0}
+.hero p{max-width:650px;color:#dbe7f5}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:25px}
+.stat{background:#ffffff18;padding:12px 20px;border-radius:8px}
+.container{max-width:1200px;margin:35px auto;padding:0 20px}
+.section-title{margin-bottom:18px}
+.section-title h2{color:#10233f;font-size:25px}
+.search{width:100%;padding:15px;border:1px solid #d7e0eb;border-radius:8px;margin:15px 0 25px;font-size:15px}
+.layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.module{background:white;border:1px solid #e0e7f0;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #10233f08}
+.module-head{padding:18px;display:flex;align-items:center;gap:13px;cursor:pointer}
+.module-number{background:#e8f1fb;color:#1765a5;padding:10px;border-radius:8px;font-weight:bold}
+.module-head h3{font-size:16px;color:#10233f}
+.module-head small{color:#78879a}
+.arrow{margin-left:auto;color:#1765a5}
+.topics{display:none;padding:0 15px 15px}
+.module.open .topics{display:block}
+.topic{display:block;width:100%;text-align:left;background:#f4f7fb;border:0;border-radius:7px;padding:12px;margin-top:7px;cursor:pointer;color:#263b55;font-size:14px}
+.topic:hover{background:#e5effa;color:#1765a5}
+.study-panel{background:white;border:1px solid #e0e7f0;border-radius:12px;padding:28px;margin-top:35px;box-shadow:0 3px 12px #10233f08}
+.study-header h2{font-size:27px;margin:15px 0 8px;color:#10233f}
+.tag{display:inline-block;background:#e8f1fb;color:#1765a5;padding:5px 10px;border-radius:5px;font-size:11px;font-weight:bold}
+.study-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 20px;border-bottom:1px solid #e2e8f0;padding-bottom:12px}
+.study-tab{border:0;background:#f0f4f9;color:#52657a;padding:11px 15px;border-radius:7px;cursor:pointer;font-weight:600}
+.study-tab.active{background:#1765a5;color:white}
+.study-content{min-height:180px;line-height:1.8;padding:10px 0}
+.study-content h3{color:#10233f;margin:12px 0}
+.study-content p{margin:10px 0}
+.study-content li{margin-left:22px}
+.study-navigation{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e2e8f0;padding-top:20px;margin-top:20px}
+.study-navigation button{background:#1765a5;color:white;border:0;padding:12px 16px;border-radius:7px;cursor:pointer}
+.study-navigation button:disabled{opacity:.4;cursor:not-allowed}
+footer{background:#10233f;color:#dbe7f5;text-align:center;padding:25px;margin-top:50px;font-size:13px}
+.empty{padding:20px;background:white;border-radius:8px}
+@media(max-width:600px){.hero h1{font-size:27px}.study-panel{padding:18px}header a{margin-left:5px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LAWBRIDGE <span>ZAMBIA</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html">Study Centre</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">LAWBRIDGE STUDY CENTRE</div>
+  <h1>Criminal Law</h1>
+  <p>LLB 112 | Explore your course modules, study legal principles, understand Zambian criminal law and prepare for examinations.</p>
+  <div class="stats">
+    <div class="stat"><strong>08</strong><br>Modules</div>
+    <div class="stat"><strong>50</strong><br>Course Topics</div>
+    <div class="stat"><strong>LLB 112</strong><br>Course Code</div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="section-title">
+    <h2>Course Modules</h2>
+    <p>Select a module to explore its topics.</p>
+  </div>
+
+  <input class="search" id="search" type="text" placeholder="Search for a Criminal Law topic...">
+
+  <div id="modules" class="layout"></div>
+
+  <section class="study-panel" id="study">
+    <div class="study-header">
+      <span class="tag">STUDENT LEARNING CENTRE</span>
+      <h2 id="topic-title">Welcome to Criminal Law</h2>
+      <p id="topic-description">Select a topic from the course modules to begin studying.</p>
+    </div>
+
+    <div class="study-tabs">
+      <button class="study-tab active" data-tab="overview" onclick="changeTab('overview',this)">Overview</button>
+      <button class="study-tab" data-tab="notes" onclick="changeTab('notes',this)">Lecture Notes</button>
+      <button class="study-tab" data-tab="cases" onclick="changeTab('cases',this)">Case Law</button>
+      <button class="study-tab" data-tab="law" onclick="changeTab('law',this)">Legislation</button>
+      <button class="study-tab" data-tab="quiz" onclick="changeTab('quiz',this)">Assessment</button>
+    </div>
+
+    <div id="study-content" class="study-content">
+      <h3>Your learning journey starts here</h3>
+      <p>Choose any topic above. Its learning area will appear here, with sections for notes, cases, legislation and assessment.</p>
+    </div>
+
+    <div class="study-navigation">
+      <button id="previous-topic" onclick="moveTopic(-1)" disabled>← Previous topic</button>
+      <button id="next-topic" onclick="moveTopic(1)" disabled>Next topic →</button>
+    </div>
+  </section>
+</main>
+
+<footer>LAWBRIDGE ZAMBIA | Know the Law. Learn the Law. Excel in Justice.</footer>
+
+<script>
+const course = [
+{title:"Introduction to Criminal Law",topics:["Characteristics of Criminal Law","Criminal Offence","Purpose of Criminal Law","Functions of Criminal Law","Elements of a Crime"]},
+{title:"Courts and Their Jurisdiction",topics:["Subordinate Court","High Court","Court of Appeal","Supreme Court"]},
+{title:"Defences in Criminal Law",topics:["Insanity","Diminished Responsibility","Consent","Mistake","Intoxication","Duress","Provocation","Necessity","Coercion"]},
+{title:"Preliminary Offences",topics:["Attempts","Conspiracy","Joint Unlawful Enterprise","Principal Offender","Secondary Offender"]},
+{title:"Offences Against the Person",topics:["Assault","Battery","Grievous Harm","Unlawful Wounding","Homicide","Murder","Manslaughter","Infanticide"]},
+{title:"Sexual Offences",topics:["Rape","Indecent Assault","Defilement","Child Pornography"]},
+{title:"Offences Against Property",topics:["Theft","Theft by Servant","False Pretences","Obtaining Pecuniary Advantage by False Pretences","Robbery","Aggravated Robbery","Burglary and House Breaking","Stolen Property"]},
+{title:"Offences Against Public Order",topics:["Treason","Misprision of Treason","Treason Felony","Sedition","Promoting Tribal Wars","Inciting to Mutiny","Unlawful Assembly and Riots"]}
+];
+
+let allTopics=[];
+let currentTopic=null;
+let currentTab="overview";
+
+course.forEach((module,moduleIndex)=>{
+  module.topics.forEach(topic=>{
+    allTopics.push({topic,module:module.title,moduleIndex});
+  });
+});
+
+function renderModules(filter=""){
+  const box=document.getElementById("modules");
+  box.innerHTML="";
+  let found=0;
+
+  course.forEach((module,index)=>{
+    const topics=module.topics.filter(topic=>
+      topic.toLowerCase().includes(filter.toLowerCase()) ||
+      module.title.toLowerCase().includes(filter.toLowerCase())
+    );
+    if(!topics.length)return;
+    found++;
+
+    const card=document.createElement("article");
+    card.className="module"+(filter?" open":"");
+
+    const head=document.createElement("div");
+    head.className="module-head";
+    head.innerHTML=`
+      <div class="module-number">${String(index+1).padStart(2,"0")}</div>
+      <div><h3>${module.title}</h3><small>${module.topics.length} topics</small></div>
+      <div class="arrow">⌄</div>
+    `;
+
+    const list=document.createElement("div");
+    list.className="topics";
+
+    topics.forEach(topic=>{
+      const button=document.createElement("button");
+      button.className="topic";
+      button.textContent=topic+" →";
+      button.addEventListener("click",()=>openTopic(topic));
+      list.appendChild(button);
+    });
+
+    head.addEventListener("click",()=>card.classList.toggle("open"));
+    card.append(head,list);
+    box.appendChild(card);
+  });
+
+  if(!found)box.innerHTML='<div class="empty">No matching topics found.</div>';
+}
+
+function openTopic(topic){
+  currentTopic=allTopics.findIndex(item=>item.topic===topic);
+  currentTab="overview";
+  updateStudy();
+  document.getElementById("study").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function changeTab(tab,button){
+  currentTab=tab;
+  document.querySelectorAll(".study-tab").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  updateStudyContent();
+}
+
+function updateStudy(){
+  if(currentTopic===null)return;
+  const item=allTopics[currentTopic];
+
+  document.getElementById("topic-title").textContent=item.topic;
+  document.getElementById("topic-description").textContent="Criminal Law – LLB 112 | "+item.module;
+
+  document.querySelectorAll(".study-tab").forEach(button=>{
+    button.classList.toggle("active",button.dataset.tab===currentTab);
+  });
+
+  updateStudyContent();
+
+  document.getElementById("previous-topic").disabled=currentTopic===0;
+  document.getElementById("next-topic").disabled=currentTopic===allTopics.length-1;
+}
+
+function updateStudyContent(){
+  if(currentTopic===null)return;
+  const item=allTopics[currentTopic];
+  const sections={
+    overview:`
+      <h3>Topic Overview</h3>
+      <p>Welcome to the study area for <strong>${item.topic}</strong>. This topic forms part of ${item.module} in the LLB 112 Criminal Law course.</p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Understand the meaning of the topic.</li>
+        <li>Identify the applicable legal principles.</li>
+        <li>Explain how the law applies to practical situations.</li>
+        <li>Identify relevant Zambian legal authorities.</li>
+      </ul>`,
+    notes:`
+      <h3>Lecture Notes</h3>
+      <p>Detailed lecture notes for <strong>${item.topic}</strong> will be developed and added here.</p>
+      <p>These will include definitions, explanations, legal principles and examples.</p>`,
+    cases:`
+      <h3>Case Law</h3>
+      <p>Verified Zambian judicial decisions relating to ${item.topic} will be presented here.</p>
+      <p>Each case will include its citation, material facts, legal issue, decision and legal principle.</p>`,
+    law:`
+      <h3>Relevant Legislation</h3>
+      <p>The applicable Zambian legislation for ${item.topic} will be listed here, with relevant sections and explanations.</p>`,
+    quiz:`
+      <h3>Test Your Understanding</h3>
+      <p>Revision questions for ${item.topic} will be added here, including multiple-choice, short-answer and problem-based questions.</p>`
+  };
+
+  document.getElementById("study-content").innerHTML=sections[currentTab];
+}
+
+function moveTopic(direction){
+  if(currentTopic===null)return;
+  const next=currentTopic+direction;
+  if(next<0||next>=allTopics.length)return;
+  currentTopic=next;
+  currentTab="overview";
+  updateStudy();
+}
+
+document.getElementById("search").addEventListener("input",event=>{
+  renderModules(event.target.value.trim());
+});
+
+renderModules();
+</script>
+
+</body>
+</html>
