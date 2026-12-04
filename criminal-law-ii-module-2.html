@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>Criminal Law II — Module 2 | LAWBRIDGE Zambia</title>
+<style>
+:root{--navy:#101b35;--navy2:#1b2c4d;--gold:#d6ad55;--paper:#f5f7fb;--ink:#172033;--muted:#667085;--line:#e3e8f0;--white:#fff;--green:#147d55}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:22px max(18px,calc((100% - 1160px)/2))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:1.5px;color:var(--gold);font-size:14px}
+.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:7px 12px;border-radius:8px;font-size:13px}
+.hero{padding:30px 0 16px;max-width:850px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1.6px;font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}.hero p{color:#dbe3f0;margin:0}
+.layout{max-width:1160px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:290px 1fr;gap:20px}
+aside,.lesson{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 28px #101b3510}
+aside{padding:17px;height:max-content;position:sticky;top:14px}.sidehead{font-weight:bold;color:var(--navy);font-size:13px;margin:0 0 12px}
+.progressline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.track{height:7px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:6px 0 14px}.track span{display:block;height:100%;width:0;background:var(--gold)}
+#nav{display:grid;gap:6px}.navbtn{background:white;border:1px solid transparent;border-radius:9px;text-align:left;padding:10px;font-size:13px;color:#344054;cursor:pointer}.navbtn.active{background:#fff8e8;border-color:#ead7a8;color:var(--navy);font-weight:bold}.navbtn:hover{background:#f5f7fa}
+.lesson{padding:clamp(19px,4vw,36px);min-height:590px}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{background:#f0f2f6;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:bold;color:#475467}
+h2{color:var(--navy);font-size:clamp(24px,3vw,32px);line-height:1.2;margin:17px 0 9px}h3{color:var(--navy);font-size:19px;margin:25px 0 7px}
+p{margin:9px 0}li{margin:6px 0}.box{padding:14px 16px;border-radius:9px;margin:16px 0;background:#f4f7fb;border:1px solid var(--line)}.note{background:#fff8e8;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px;margin:16px 0}.example{background:#eff8f3;border-left:4px solid var(--green);padding:13px 15px;border-radius:8px;margin:16px 0}
+.small{font-size:13px;color:var(--muted)}.controls{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}.primary{background:var(--navy);color:white}.secondary{background:#edf0f5;color:var(--navy)}button:disabled{opacity:.4;cursor:not-allowed}
+.question{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}.question strong{display:block;color:var(--navy);margin-bottom:8px}.option{display:block;padding:7px 9px;border:1px solid var(--line);border-radius:7px;margin:6px 0;cursor:pointer}.feedback{font-size:13px;font-weight:bold;margin-top:8px}.good{color:var(--green)}.bad{color:#b42318}
+footer{max-width:1160px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:12px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}aside{position:static}.lesson{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">LAWBRIDGE ZAMBIA</div><a class="back" href="criminal-law-ii.html">← Back to Module 1</a></div>
+ <div class="hero"><div class="eyebrow">LLB learning resources · Criminal Law II</div><h1>Module 2: Offences Against the Person</h1><p>A guided study of homicide offences and selected offences connected with murder under Zambian criminal law.</p></div>
+</header>
+<main class="layout">
+<aside>
+ <p class="sidehead">MODULE 2 CONTENT</p>
+ <div class="progressline"><span>Lesson progress</span><b id="pct">0%</b></div><div class="track"><span id="bar"></span></div>
+ <nav id="nav"></nav>
+ <p class="small">Progress is stored in this browser on this device.</p>
+</aside>
+<section class="lesson">
+ <div class="meta"><span class="pill" id="count">TOPIC 1</span><span class="pill">CRIMINAL LAW II</span></div>
+ <article id="body"></article>
+ <div class="controls"><button class="secondary" id="prev">← Previous</button><button class="primary" id="next">Next topic →</button></div>
+</section>
+</main>
+<footer><p><b>Study note:</b> This is an educational aid based on the topics in the uploaded BLL 232 Criminal Law II notes. It is not legal advice. Check the current revised legislation and full judgments before relying on a legal proposition. Statutory wording and penalties can be affected by amendments.</p><p>LAWBRIDGE Zambia · Criminal Law II · Module 2</p></footer>
+<script>
+"use strict";
+const lessons = [
+{title:"Overview of offences against the person",tag:"Unit introduction",html:`
+<h2>Overview of offences against the person</h2>
+<p>The Unit 2 notes group offences against the person into several parts of the Penal Code. The topics include murder and manslaughter, duties connected with preserving life and health, offences connected with murder, offences endangering life or health, criminal recklessness and negligence, assaults, and offences against liberty.</p>
+<div class="box"><b>Structure of this module</b><ol><li>Murder and its elements</li><li>Malice aforethought and causation</li><li>Defences to murder and extenuating circumstances</li><li>Offences connected with murder</li><li>Manslaughter</li><li>Infanticide</li><li>Practical application and assessment</li></ol></div>
+<p>The module focuses on the material developed in the Unit 2 notes. It introduces the statutory framework and the questions students should ask when analysing a problem. It does not replace the full text of the Penal Code or the assigned judgments.</p>
+<div class="note"><b>Method for problem questions:</b> Identify the possible offence, set out its statutory elements, connect each element to the facts, consider any defence or partial defence raised, and reach a reasoned conclusion.</div>
+<h3>Learning outcomes</h3><p>By the end, you should be able to distinguish murder, manslaughter and infanticide; explain causation and malice aforethought; identify the defences discussed in the notes; and analyse selected offences connected with murder.</p>`},
+{title:"Murder: definition and elements",tag:"Penal Code ss.200–209",html:`
+<h2>Murder: definition and elements</h2>
+<p>Section 200 of the Penal Code defines murder as causing the death of another person by an unlawful act or omission with malice aforethought. The prosecution must prove every element beyond reasonable doubt.</p>
+<div class="box"><b>Core statutory idea — section 200</b><p>The accused must have caused another person's death by an unlawful act or omission, and the killing must have been accompanied by malice aforethought.</p><p class="small">This is a summary of the provision, not a verbatim quotation.</p></div>
+<h3>Elements to examine</h3><ol><li><b>Death:</b> A human being must have died.</li><li><b>Causation:</b> The accused's act or omission must legally and factually have caused the death.</li><li><b>Unlawfulness:</b> The act or omission must be unlawful. A recognised defence may affect this element.</li><li><b>Malice aforethought:</b> The prosecution must prove the mental element described in section 204.</li></ol>
+<h3>Who is a person?</h3><p>The notes direct students to section 208 for the statutory meaning of a person. The relevant definition should be read when deciding whether the victim falls within the provision.</p>
+<h3>Time limit mentioned in the notes</h3><p>Section 209 is identified in the notes as containing the one-year-and-a-day rule. Students should examine the current wording and its legal effect in the applicable version of the Penal Code rather than assume the rule applies without checking amendments.</p>
+<div class="note"><b>Exam approach:</b> Do not simply state that a death occurred. Explain how the evidence proves the accused caused it and why the act or omission was unlawful.</div>`},
+{title:"Causation: factual and legal cause",tag:"Section 207",html:`
+<h2>Causation: factual and legal cause</h2>
+<p>A murder or manslaughter analysis requires a connection between the accused's conduct and the death. The notes refer students to section 207 for the meaning of causing death and raise factual and legal causation as important questions.</p>
+<h3>Factual causation</h3><p>The notes describe the condition-sine-qua-non approach: ask whether the death would have occurred when and as it did if the accused's conduct were removed from the sequence of events. This is often explained as a “but for” inquiry.</p>
+<h3>Legal causation</h3><p>Factual contribution alone may not settle responsibility. The court must also decide whether the connection is sufficiently close in law to attribute the death to the accused. The notes identify policy considerations and invite students to study proximate cause, adequate causation and a novus actus interveniens (a new intervening act).</p>
+<div class="example"><b>Illustration:</b> A assaults B, who is taken to hospital. A later event occurs before B dies. The legal question is not answered merely by showing that the assault happened first. The court must examine the medical evidence and whether the later event breaks or leaves intact the legal chain of causation.</div>
+<h3>Questions for analysis</h3><ul><li>Was the accused's conduct a factual cause of death?</li><li>Was it also a legal cause?</li><li>Did an independent intervening event occur?</li><li>What does section 207 provide?</li></ul>
+<p class="small">The notes refer to the causation discussion in C. R. Snyman, Criminal Law, and ask students to define proximate cause, adequate causation and novus actus interveniens.</p>`},
+{title:"Malice aforethought",tag:"Penal Code s.204",html:`
+<h2>Malice aforethought</h2>
+<p>Malice aforethought is the mental element for murder. The notes explain it as the accused's intention in relation to causing death and direct students to section 204 for its statutory forms.</p>
+<h3>What must be proved?</h3><p>The prosecution must prove the accused's own state of mind. In <i>DPP v Lukwosha</i> (1966) ZLR 14, the notes record the principle that it is the malice of the accused, rather than that of a hypothetical reasonable person, which must be proved. The conduct and surrounding circumstances may nevertheless assist the court in evaluating the evidence.</p>
+<h3>Questions to work through</h3><ol><li>Identify the forms of malice aforethought listed in section 204.</li><li>Explain the difference between express, implied and constructive malice as academic categories.</li><li>Identify which forms are expressly provided for in the Zambian statutory provision.</li><li>Explain why malice does not necessarily require ill-will or long premeditation.</li></ol>
+<div class="note"><b>Important:</b> Do not replace the wording of section 204 with a general textbook definition. In an examination, identify the precise statutory route relied on by the prosecution.</div>
+<p class="small">Cases listed in the notes for further reading include <i>Regina v Samson Manuwa</i> (1952) N.R.L.R. 176 and <i>Chitenge v The People</i> (1966) ZLR 37. Read the full decisions before stating their detailed holdings.</p>`},
+{title:"Defences to murder",tag:"Defences and partial defences",html:`
+<h2>Defences to murder</h2>
+<p>The notes identify several defences which may result in an accused person avoiding criminal liability or having a murder charge reduced to a less serious offence. Some are general defences; others operate as partial defences in the circumstances set out by statute.</p>
+<h3>Self-defence — section 17</h3><p>The notes direct students to section 17 and <i>The People v Mudewa</i> (1973) ZLR 147. In applying self-defence, examine the threat faced, the purpose of the accused's response, and whether the force used is justified under the applicable law.</p>
+<h3>Insanity — section 12</h3><p>The notes identify section 12 and refer to <i>Mbaye v The People</i> (1975) ZLR 74, <i>Chinyama v The People</i> (1975) ZLR 140 and <i>Chabala v The People</i> (1975) ZLR 128. The statutory test must be applied to the evidence about the accused's mental condition at the relevant time.</p>
+<h3>Diminished responsibility — section 12A</h3><p>The notes identify section 12A as introducing diminished responsibility and ask students to identify its components. They also state that where the defence is proved in a murder case, section 12A(4) results in a manslaughter conviction.</p>
+<h3>Provocation — sections 205 and 206</h3><p>The notes explain that a successful defence of provocation in a murder case results in manslaughter. They refer students to <i>Ndumba v The People</i> (1975) ZLR 93 and <i>Chileshe v The People</i> (1975) ZLR 236.</p>
+<h3>Intoxication — section 13</h3><p>Intoxication is not ordinarily a defence by itself. The notes direct students to section 13 and cases including <i>Katundu v The People</i> (1967) ZLR 181, <i>Chinkashila v The People</i> (1978) ZLR 217, <i>Sichote v The People</i> (1975) ZLR 32 and <i>The People v Kufekisa</i> (1975) ZLR 188.</p>
+<div class="note"><b>Keep the outcomes distinct:</b> A complete defence may defeat criminal liability. A partial defence may reduce murder to manslaughter. The legal result depends on the particular statutory requirements and evidence.</div>`},
+{title:"Punishment and extenuating circumstances",tag:"Penal Code s.201",html:`
+<h2>Punishment and extenuating circumstances</h2>
+<p>The notes identify section 201 as the provision dealing with punishment for murder. They discuss the statutory concept of extenuating circumstances and direct students to examine the current law carefully.</p>
+<div class="box"><b>Extenuating circumstances — section 201(2)(a)</b><p>The notes reproduce a definition focused on facts associated with the offence which diminish morally the degree of the convicted person's guilt.</p></div>
+<p>When considering whether circumstances are extenuating, the notes indicate that the court considers the standard behaviour of an ordinary person belonging to the class to which the accused belongs.</p>
+<h3>Cases identified for reading</h3><ul><li><i>Jack Chanda and Kennedy Chanda v The People</i>, SCZ Judgment No. 29 of 2002.</li><li><i>Herman Mvula v The People</i>, SCZ Judgment No. 6 of 1991.</li><li><i>Francis Chongo and Peter Ngosa Makola v The People</i>, SCZ Judgment No. 10 of 1998.</li><li><i>Simon Mudenda v The People</i>, SCZ Judgment No. 19 of 2002.</li></ul>
+<div class="note"><b>Research caution:</b> Sentencing provisions and constitutional developments can change. Verify the current text of section 201 and the latest binding decisions before stating a present-day sentence or describing it as mandatory.</div>`},
+{title:"Offences connected with murder",tag:"Penal Code ss.215, 218–221",html:`
+<h2>Offences connected with murder</h2>
+<p>The notes identify a group of offences connected with murder. They include attempted murder, child destruction, written threats to murder and conspiracy to murder.</p>
+<h3>Attempted murder — section 215</h3><p>Section 215 is described in the notes as covering an unlawful attempt to cause another person's death, and an act or omission (where the accused has a duty to act) done with intent unlawfully to cause death where it is likely to endanger life. The general attempt definition in section 389 is also relevant.</p>
+<p>The notes refer students to <i>Benwa and Another v The People</i> (1975) ZLR 1 and ask whether the prosecution must establish malice aforethought for attempted murder. The answer should be developed from the statutory wording and the full authorities, not assumed from the label “attempt”.</p>
+<h3>Child destruction — section 221</h3><p>The notes ask students to compare section 221 with section 152 and consider whether child destruction and abortion are significantly different offences. Read both provisions in their current form before drawing a distinction.</p>
+<h3>Written threat to murder — section 218</h3><p>The notes identify section 218 as creating an offence involving causing a person to receive a written threat to kill them. The exact elements and current penalty should be taken from the current statutory text.</p>
+<h3>Conspiracy to murder — section 219</h3><p>The notes identify section 219 as criminalising conspiracy to murder, regardless of where the intended victim is located. The general conspiracy provisions in the Penal Code should also be studied to understand the meaning and proof of conspiracy.</p>
+<div class="note"><b>Study method:</b> For each offence, write down the section, the prohibited conduct, the required mental element, any special circumstance, and the penalty stated in the current legislation.</div>`},
+{title:"Manslaughter: definition and elements",tag:"Penal Code s.199",html:`
+<h2>Manslaughter: definition and elements</h2>
+<p>Section 199 of the Penal Code defines manslaughter as causing the death of another person by an unlawful act or omission. The section also describes an unlawful omission as an omission amounting to culpable negligence in discharging a duty tending to preserve life or health, whether or not accompanied by an intention to cause death or bodily harm.</p>
+<h3>Ingredients identified in the notes</h3><ol><li>An unlawful act or omission.</li><li>The act or omission must be carried out by a person.</li><li>The act or omission must have caused the death of the deceased, with section 207 relevant to the meaning of causing death.</li></ol>
+<h3>Unlawful and dangerous act</h3><p>The notes discuss the principle associated with <i>R v Larkin</i> (1943) 1 All ER 217: an unlawful act which is also dangerous, and which inadvertently causes death, may amount to manslaughter. They also discuss <i>R v Church</i> (1965) 2 All ER 72, which explains dangerousness by reference to whether sober and reasonable people would recognise at least a risk of some harm.</p>
+<p>The Zambian discussion in the notes refers to <i>John Mpande v The People</i> (1976) ZLR and <i>Constain Hamwenda v The People</i> (1980) ZLR. Confirm the complete citations and judgments before relying on detailed propositions.</p>
+<div class="example"><b>Illustration:</b> A person deliberately commits an unlawful act that exposes another to a recognisable risk of harm. The other person dies. The analysis must consider whether the act was dangerous in the relevant legal sense and whether it caused the death.</div>`},
+{title:"Other routes to manslaughter",tag:"Suicide pact and partial defences",html:`
+<h2>Other routes to manslaughter</h2>
+<p>The Unit 2 notes identify several situations in which a killing may be classified as manslaughter rather than murder.</p>
+<h3>Suicide pact — Suicide Act, section 7</h3><p>The notes reproduce section 7 of the Suicide Act, Chapter 89. It provides for manslaughter, rather than murder, where a person acting in pursuance of a suicide pact kills another party to the pact or is party to the other person's killing by a third person. The section also defines a suicide pact and requires a settled intention to die in pursuance of it.</p>
+<p>The notes state that where the accused is charged with murdering another and relies on the pact, the defence bears the statutory onus described in section 7(2). Read the section in full before applying it.</p>
+<h3>Provocation</h3><p>The notes state that where provocation is successfully pleaded in a murder case, the result is a conviction for manslaughter. Apply sections 205 and 206 and the relevant case law.</p>
+<h3>Diminished responsibility</h3><p>The notes identify section 12A(4) as providing that proof of diminished responsibility in a murder case results in manslaughter.</p>
+<div class="note"><b>Do not confuse these routes:</b> A suicide pact is a distinct statutory route under the Suicide Act. Provocation and diminished responsibility are treated in the notes as partial defences to murder.</div>`},
+{title:"Accidental killing and case study",tag:"The People v Muzungu",html:`
+<h2>Accidental killing and case study</h2>
+<p>The notes discuss <i>The People v Muzungu</i>, HKS/08/2011, 2011 ZLR Vol 1, in relation to accidental killing and manslaughter. The case summary in the notes records that an unlawful act causing death does not automatically make a manslaughter verdict inevitable: the relevant dangerousness and foreseeability requirements must be examined.</p>
+<p>The summary also records a distinction between an event occurring by accident and death resulting from an unlawful dangerous act or from reckless or grossly negligent conduct. Because the full judgment is necessary to understand the precise holding, students should read the case before relying on any single proposition.</p>
+<h3>Problem question</h3><div class="example"><b>Scenario:</b> X is handling a firearm in the company of friends. X believes the firearm has been unloaded, but one bullet remains. While handling it, the firearm discharges and kills a friend.</div>
+<h3>Issues to discuss</h3><ol><li>What act or omission caused the death?</li><li>Was the conduct unlawful?</li><li>Was it dangerous, reckless or grossly negligent?</li><li>What did X know or foresee?</li><li>What do the evidence and applicable law establish about causation and fault?</li><li>Does the case summary in <i>The People v Muzungu</i> assist, and what limits apply to its use?</li></ol>
+<p class="small">The notes also list <i>Andrews v Director of Public Prosecutions</i>, <i>Lubendae v The People</i> (1983) ZR 54, <i>Kaunda v The People</i> (1990–1992) ZR 215 and <i>R v Adomako</i> [1994] 3 All ER 79 for further reading.</p>`},
+{title:"Infanticide",tag:"Penal Code s.203",html:`
+<h2>Infanticide</h2>
+<p>Section 203 of the Penal Code deals with a woman who, by a wilful act or omission, causes the death of her child under the age of twelve months while the balance of her mind is disturbed because she has not fully recovered from childbirth or because of the effect of lactation following the birth.</p>
+<h3>Elements listed in the notes</h3><ol><li>A voluntary or deliberate act or omission.</li><li>The child is below twelve months of age.</li><li>The child is the biological child of the accused woman.</li><li>At the relevant time, the balance of her mind was disturbed for a reason specified in section 203, connected with childbirth or lactation.</li></ol>
+<p>The notes explain that medical evidence will normally be important in assessing the effect of childbirth or lactation. The statutory language and evidence must be examined carefully in each case.</p>
+<div class="note"><b>Legal distinction:</b> Infanticide is a specific statutory offence. It should not be treated as an ordinary synonym for murder or manslaughter. Apply the requirements of section 203 as written.</div>
+<h3>Questions for study</h3><ul><li>What does “wilful” mean in the context of section 203?</li><li>Why does the age of the child matter?</li><li>What evidence may assist the court in deciding whether the statutory mental condition existed?</li><li>How does section 203 affect the classification and punishment of the killing?</li></ul>`},
+{title:"Revision, scenarios and knowledge check",tag:"Assessment",html:`
+<h2>Revision and assessment</h2>
+<p>Use the scenarios to practise identifying the offence and applying its elements. Support each answer with the relevant statutory provision and verified authority.</p>
+<h3>Scenario A — Murder or manslaughter?</h3><p>A deliberately strikes B with a heavy object. B later dies. The prosecution alleges that A intended to cause death; A says the intention was only to frighten B. Discuss causation, unlawfulness and malice aforethought.</p>
+<h3>Scenario B — Partial defence</h3><p>A is charged with murder and raises provocation. Identify the statutory provisions, explain what must be established, and state the possible legal effect if the defence succeeds.</p>
+<h3>Scenario C — Suicide pact</h3><p>Two people agree that they will both die. One survives after participating in the death of the other. Explain the issues arising under section 7 of the Suicide Act, including the meaning of a settled intention to die.</p>
+<h3>Scenario D — Infanticide</h3><p>A woman is alleged to have caused the death of her child who was less than twelve months old. Medical evidence is produced about her mental condition following childbirth. Identify the requirements of section 203 and the evidence that would need to be considered.</p>
+<h3>Knowledge check</h3><div id="quiz"></div><button class="primary" id="grade">Mark answers</button><p id="result" class="feedback"></p>
+<h3>Short-answer questions</h3><ol><li>Distinguish murder from manslaughter under sections 200 and 199.</li><li>Explain factual and legal causation.</li><li>What is malice aforethought and where is it defined?</li><li>Explain the effect of successful provocation and diminished responsibility in a murder case, as described in the notes.</li><li>Distinguish infanticide from the other homicide offences discussed in this module.</li></ol>
+<p class="small">Assessment answers should be reasoned. Do not rely on a case name alone: explain the principle and connect it to the facts.</p>`}
+];
+const quiz=[
+{q:"Which section of the Penal Code defines murder in the Unit 2 notes?",a:["Section 199","Section 200","Section 203","Section 215"],c:1,e:"Section 200 defines murder."},
+{q:"Which section is identified as defining malice aforethought?",a:["Section 204","Section 207","Section 209","Section 218"],c:0,e:"The notes direct students to section 204."},
+{q:"Which section is identified as the definition of manslaughter?",a:["Section 199","Section 201","Section 203","Section 221"],c:0,e:"Section 199 defines manslaughter."},
+{q:"Which statute contains the suicide pact provision discussed in the notes?",a:["Evidence Act","Suicide Act, section 7","Marriage Act","Anti-Gender-Based Violence Act"],c:1,e:"The notes refer to section 7 of the Suicide Act, Chapter 89."},
+{q:"Which Penal Code section deals with infanticide in the notes?",a:["Section 203","Section 204","Section 215","Section 219"],c:0,e:"Section 203 deals with infanticide."},
+{q:"Which provision is identified for attempted murder?",a:["Section 199","Section 207","Section 215","Section 221"],c:2,e:"Section 215 is the provision identified for attempted murder."}
+];
+let current=0;const key="lawbridge_crim2_unit2_done";let done=new Set(JSON.parse(localStorage.getItem(key)||"[]"));
+const nav=document.getElementById("nav"),body=document.getElementById("body");
+function progress(){let n=Math.round(done.size/lessons.length*100);document.getElementById("pct").textContent=n+"%";document.getElementById("bar").style.width=n+"%"}
+function renderNav(){nav.innerHTML="";lessons.forEach((x,i)=>{let b=document.createElement("button");b.className="navbtn"+(i===current?" active":"");b.textContent=(i+1)+". "+x.title;b.onclick=()=>open(i);nav.appendChild(b)})}
+function open(i){if(i<0||i>=lessons.length)return;current=i;body.innerHTML=`<span class="pill">${lessons[i].tag}</span>${lessons[i].html}`;document.getElementById("count").textContent=`TOPIC ${i+1} OF ${lessons.length}`;document.getElementById("prev").disabled=i===0;document.getElementById("next").textContent=i===lessons.length-1?"Finish module ✓":"Next topic →";renderNav();if(i===lessons.length-1)buildQuiz();progress();window.scrollTo({top:0,behavior:"smooth"})}
+function mark(){done.add(current);localStorage.setItem(key,JSON.stringify([...done]));progress()}
+function buildQuiz(){let q=document.getElementById("quiz");if(!q||q.dataset.ready)return;q.dataset.ready="1";quiz.forEach((x,i)=>{let d=document.createElement("div");d.className="question";let s=document.createElement("strong");s.textContent=(i+1)+". "+x.q;d.appendChild(s);x.a.forEach((a,j)=>{let l=document.createElement("label");l.className="option";l.innerHTML=`<input type="radio" name="u2q${i}" value="${j}"> `;l.appendChild(document.createTextNode(a));d.appendChild(l)});let f=document.createElement("div");f.id="u2f"+i;f.className="feedback";d.appendChild(f);q.appendChild(d)});document.getElementById("grade").onclick=grade}
+function grade(){let score=0;quiz.forEach((x,i)=>{let v=document.querySelector(`input[name="u2q${i}"]:checked`),f=document.getElementById("u2f"+i);if(!v){f.textContent="Please select an answer.";f.className="feedback bad";return}if(+v.value===x.c){score++;f.textContent="Correct. "+x.e;f.className="feedback good"}else{f.textContent="Review this point. "+x.e;f.className="feedback bad"}});document.getElementById("result").textContent=`Your score: ${score} out of ${quiz.length}. Review the explanations for each question.`;if(score===quiz.length)mark()}
+document.getElementById("prev").onclick=()=>open(current-1);document.getElementById("next").onclick=()=>{mark();if(current<lessons.length-1)open(current+1);else document.getElementById("next").textContent="Module completed ✓"};renderNav();open(0);
+</script>
+</body>
+</html>
