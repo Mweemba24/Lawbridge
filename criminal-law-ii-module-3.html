@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAWBRIDGE Zambia | Criminal Law II - Module 3</title>
+<style>
+:root{--navy:#101d35;--navy2:#172947;--gold:#d7ad55;--paper:#f4f6fa;--ink:#202b3c;--muted:#667085;--line:#e1e6ef;--white:#fff;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:25px max(20px,calc((100% - 1120px)/2));border-bottom:4px solid var(--gold)}
+.brand{font-weight:800;letter-spacing:2px;color:var(--gold);font-size:14px}.tag{color:#cbd5e1;font-size:13px}
+header h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:13px 0 7px}header p{max-width:760px;margin:0;color:#e3e9f2}
+.wrap{max-width:1120px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:300px 1fr;gap:22px}
+aside,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px #16243b0b}
+aside{padding:18px;height:max-content;position:sticky;top:14px}aside h2{font-size:16px;margin:0 0 12px}
+.progress{height:7px;background:#e9edf3;border-radius:20px;overflow:hidden;margin:8px 0 5px}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:.2s}
+#progressText{font-size:12px;color:var(--muted)}
+.topic{width:100%;border:0;background:#f6f8fb;color:#26354a;text-align:left;padding:11px 12px;margin:5px 0;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.4}
+.topic:hover,.topic.active{background:var(--navy);color:white}.topic.done:after{content:" ✓";color:#4fd49a;font-weight:bold}
+.panel{padding:clamp(20px,4vw,36px);min-height:540px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#9a742a;font-weight:bold}
+h2{font-size:25px;line-height:1.25;color:var(--navy);margin:8px 0 18px}h3{font-size:17px;color:var(--navy);margin:22px 0 7px}
+p{margin:9px 0}.callout{background:#fff8e8;border-left:4px solid var(--gold);padding:13px 15px;border-radius:6px;margin:16px 0}.note{background:#eef4fb;border-left:4px solid #6888b5;padding:13px 15px;border-radius:6px;margin:16px 0}
+ul,ol{padding-left:22px}li{margin:6px 0}.case{border:1px solid var(--line);border-radius:9px;padding:13px 15px;margin:12px 0}.case strong{color:var(--navy)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+button.action{background:var(--navy);color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:bold}button.action.secondary{background:#e9edf4;color:var(--navy)}button:disabled{opacity:.4;cursor:not-allowed}
+.question{border:1px solid var(--line);border-radius:10px;padding:15px;margin:14px 0}.question label{display:block;margin:8px 0;cursor:pointer}.feedback{font-weight:bold;margin-top:9px}.small{font-size:12px;color:var(--muted)}
+a{color:#315d91}footer{max-width:1120px;margin:0 auto 30px;padding:0 18px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}aside{position:static}.panel{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">LAWBRIDGE ZAMBIA</div>
+ <div class="tag">LEGAL LEARNING • CRIMINAL LAW II</div>
+ <h1>Module 3: Offences Against Morality</h1>
+ <p>An independent, Zambia-focused learning module on selected sexual offences, their legal elements, defences, evidence and application.</p>
+</header>
+<div class="wrap">
+<aside>
+ <h2>Module contents</h2>
+ <div class="progress"><span id="bar"></span></div><div id="progressText">0 of 10 topics completed</div>
+ <div id="topics"></div>
+ <p class="small">Your progress is saved on this device.</p>
+ <a href="criminal-law-ii-module-2.html">← Back to Module 2: Offences Against the Person</a>
+</aside>
+<main class="panel">
+ <div class="eyebrow" id="eyebrow">Topic 1 of 10</div>
+ <h2 id="title"></h2>
+ <div id="content"></div>
+ <div class="nav">
+  <button class="action secondary" id="prev">← Previous</button>
+  <button class="action" id="mark">Mark as completed</button>
+  <button class="action" id="next">Next →</button>
+ </div>
+</main>
+</div>
+<footer>
+ <p><strong>Study note:</strong> This module is for learning and revision. It is not legal advice. Always check the latest official legislation and full judgments before relying on a provision or case in practice.</p>
+ <p>Primary references include the Penal Code, Chapter 87; the Children’s Code Act No. 12 of 2022; and the National Prosecution Authority, <em>Prosecutors’ Handbook on Sexual Violence</em>, 2nd edition (2025). The source lecture notes were used as a guide only; explanations and examples here are independently written.</p>
+</footer>
+<script>
+const lessons = [
+{title:"Understanding offences against morality",body:`
+<p>In Criminal Law II, this unit examines conduct that Parliament has criminalised because it violates legally protected interests connected with sexual autonomy, bodily integrity, family relationships and the protection of children.</p>
+<h3>What this module covers</h3><ul><li>Rape and attempted rape.</li><li>Defilement of a child.</li><li>Indecent assault.</li><li>Procuring defilement and related participation.</li><li>Incest and selected related offences.</li><li>Evidence, defences and practical problem-solving.</li></ul>
+<div class="callout"><strong>Important distinction:</strong> The phrase “offences against morality” is the traditional heading used in Chapter XV of the Penal Code. In legal analysis, focus on the elements Parliament has enacted, not personal or religious views about morality.</div>
+<h3>How to analyse an offence</h3><ol><li>Identify the exact statutory offence and provision.</li><li>Break it into its legal elements.</li><li>Identify the evidence that may prove each element.</li><li>Consider any legally recognised defence.</li><li>Apply the law to the facts and reach a reasoned conclusion.</li></ol>
+<p>The prosecution bears the burden of proving every element beyond reasonable doubt. The accused does not have to prove innocence.</p>
+`},
+{title:"Rape: definition and statutory elements",body:`
+<p>Section 132 of the Penal Code, Chapter 87 defines rape. In broad terms, the provision criminalises unlawful carnal knowledge of a woman or girl without her consent, and circumstances where apparent consent is obtained through the forms of coercion or deception specified in the section.</p>
+<h3>Core matters for the prosecution</h3><ol><li><strong>Unlawful carnal knowledge:</strong> the sexual act described by the statutory language must be proved.</li><li><strong>The complainant is a woman or girl:</strong> this is how section 132 is framed.</li><li><strong>Absence of legally effective consent:</strong> the prosecution must establish that the act was without consent, or that consent was obtained in a manner covered by the section.</li></ol>
+<p>Section 133 provides the punishment: imprisonment for a period of not less than fifteen years, with the possibility of life imprisonment.</p>
+<div class="note"><strong>Scope caution:</strong> Do not assume that section 132 covers every form of sexual violence or every possible victim. Other provisions may apply depending on the conduct and the person affected.</div>
+<h3>Attempted rape</h3><p>Section 134 deals with attempted rape. The prosecution must establish an intention to commit rape and conduct amounting to an attempt under the applicable law. Mere preparation or suspicious behaviour, without the required overt conduct, should not automatically be labelled an attempt.</p>
+`},
+{title:"Consent, force and deception",body:`
+<p>Consent must be assessed from the facts and the legal definition. A person's silence, lack of physical resistance, previous relationship with the accused, or presence at a particular place does not by itself prove consent.</p>
+<h3>Section 132 circumstances</h3><ul><li>Sexual intercourse without consent.</li><li>Apparent consent obtained by force, threats or intimidation.</li><li>Apparent consent obtained through fear of bodily harm.</li><li>Consent obtained through false representations as to the nature of the act.</li><li>The statutory circumstance involving a person impersonating the complainant's husband.</li></ul>
+<h3>Submission is not necessarily consent</h3><p>A person may submit because of fear, pressure or a belief that resistance is unsafe. The court must examine the whole situation rather than treating the absence of a struggle as decisive.</p>
+<div class="case"><strong>DPP v Morgan (1975) AC 182</strong><p>An English decision discussed in the course notes in relation to participation and the accused's belief about consent. It is a persuasive comparative authority, not a Zambian statute or a substitute for section 132.</p></div>
+<div class="case"><strong>R v Olugboja (1982) QB 320</strong><p>An English Court of Appeal decision often discussed for the distinction between consent and mere submission. Use it as persuasive material and explain the statutory Zambian position separately.</p></div>
+<div class="callout"><strong>Exam point:</strong> Identify the evidence relevant to consent, the alleged pressure or deception, and the accused's state of mind. Do not use stereotypes about how a “real” victim should behave.</div>
+`},
+{title:"Defilement of a child",body:`
+<p>Section 131A of the Penal Code defines a child for this Part as a person below sixteen years. Section 138 criminalises unlawful carnal knowledge of a child. The protection applies to children regardless of whether the child is male or female.</p>
+<h3>Essential issues</h3><ol><li>The complainant was below sixteen at the material time.</li><li>The prohibited sexual act or carnal knowledge was proved in law.</li><li>The accused was the person responsible.</li><li>Any statutory defence raised must be considered according to its terms.</li></ol>
+<p>The age of the complainant is an essential ingredient and must be proved by reliable evidence. The court should not simply assume age from appearance or accept an unsupported estimate where better evidence is available.</p>
+<div class="case"><strong>Gift Mulonda v The People (2004) ZLR 135 (SC)</strong><p>The course notes cite this case for the importance of proving the complainant's age in a defilement charge.</p></div>
+<div class="case"><strong>Darius Sinyinza v The People, SCZ Judgment No. 2 of 2009</strong><p>The course notes discuss this case in relation to the medical evidence and whether the evidence supported defilement or a lesser alternative offence. The full judgment should be consulted before stating its precise ratio.</p></div>
+<div class="note"><strong>Do not confuse the ages:</strong> The Penal Code definition for defilement uses under sixteen. The Constitution and the Children’s Code Act use a broader child-protection framework, including persons below eighteen. Different statutes may define “child” differently for their own purposes.</div>
+`},
+{title:"Defences and issues in defilement cases",body:`
+<p>Defences must be considered from the wording of the charge and the applicable statutory provision. They are not general excuses that automatically apply to every sexual offence.</p>
+<h3>Reasonable belief as to age</h3><p>Section 138 contains a statutory proviso concerning reasonable cause to believe that the child was sixteen or older. A court must assess whether the accused had reasonable grounds for that belief on the evidence. A bare assertion that the child looked older is not enough by itself.</p>
+<h3>Other issues that may arise</h3><ul><li><strong>Identity:</strong> whether the accused was correctly identified.</li><li><strong>Alibi:</strong> whether the accused was elsewhere at the relevant time.</li><li><strong>Proof of the sexual act:</strong> witness testimony, medical evidence and other admissible evidence.</li><li><strong>Reliability:</strong> whether the evidence is internally consistent and reliable when assessed as a whole.</li></ul>
+<div class="callout"><strong>Consent is not a defence</strong> where the charge is defilement of a child under section 138. A child’s apparent agreement does not make the prohibited act lawful.</div>
+<p>Marriage, intoxication and other arguments must not be presented as automatic defences. Their relevance depends on the current statutory wording, the facts and the applicable child-protection laws. In particular, do not assume that an alleged customary marriage automatically defeats a charge.</p>
+`},
+{title:"Indecent assault and related conduct",body:`
+<p>Section 137 of the Penal Code addresses unlawful and indecent assault of a child or another person. The legal question is whether the conduct proved satisfies the statutory description of an unlawful and indecent assault.</p>
+<h3>Issues to analyse</h3><ul><li>What physical act or conduct is alleged?</li><li>Does it amount to an assault in law?</li><li>Why is the conduct alleged to be indecent?</li><li>Was the conduct unlawful?</li><li>What evidence connects the accused to the conduct?</li></ul>
+<p>Indecent assault may be relevant where the evidence does not establish the elements of a more specific sexual offence, but the court must decide the charge on the evidence and the applicable law. It is not a label to use simply because a case is difficult to prove.</p>
+<div class="case"><strong>Mwanza v The People (1976) ZLR 154 (HC)</strong><p>This is listed in the course notes as a case for further reading on indecent assault. Read the full judgment before relying on a detailed proposition.</p></div>
+<div class="note"><strong>Section-number warning:</strong> Older versions of the Penal Code and older teaching materials may describe the wording or scope of section 137 differently. Use the current consolidated legislation when preparing a formal charge or legal opinion.</div>
+`},
+{title:"Procuring defilement and participation",body:`
+<p>Section 141 of the Penal Code addresses procuring defilement by specified means, including threats, fraud or administering drugs. The exact statutory language must be applied to the facts.</p>
+<h3>Questions to ask</h3><ol><li>Was the complainant a child within the statutory meaning?</li><li>What act of procurement is alleged?</li><li>Was a method specified in section 141 used?</li><li>What evidence proves the accused's role and the required mental element?</li></ol>
+<div class="case"><strong>Sichimba v The People (1975) ZLR 104 (HC)</strong><p>The course notes describe this case as holding that “procure” in section 141(a) was not limited to arranging sexual intercourse between the child and a third person; it could include an attempt to bring about intercourse with the accused himself. Verify the complete judgment before quoting it in formal work.</p></div>
+<h3>Parties to an offence</h3><p>Sections 21–23 of the Penal Code may be relevant where another person aids, abets, counsels, procures or participates in a common purpose. A person does not escape liability merely because they did not personally perform the sexual act. The prosecution must still prove the legal basis for that person's participation.</p>
+`},
+{title:"Incest and other related offences",body:`
+<p>The course notes identify incest under sections 159–164 of the Penal Code. The statutory provisions distinguish the conduct of the person who has sexual intercourse from the circumstances of a person who permits it. The prosecution must prove the relationship specified by the statute and the required knowledge of that relationship.</p>
+<h3>Important questions</h3><ul><li>Does the relationship fall within the categories named by the current provision?</li><li>Was the relationship proved by reliable evidence?</li><li>Did the accused know the relevant relationship?</li><li>Which statutory provision applies to each participant?</li></ul>
+<div class="note"><strong>Check the current text:</strong> The family relationships covered and the penalties may have been amended since older lecture notes were compiled. Do not rely on a list or penalty copied from an old version.</div>
+<p>The course materials also refer to section 155 (unnatural offences) and other provisions in Chapter XV. These are distinct offences with their own statutory elements. They should be studied from the current Act and relevant constitutional decisions, not reduced to broad moral descriptions.</p>
+`},
+{title:"Evidence, investigation and fair trial",body:`
+<p>Sexual offence cases often involve private conduct and may have few direct witnesses. That does not remove the prosecution's burden of proof or the accused's right to a fair trial.</p>
+<h3>Potential evidence</h3><ul><li>Testimony of the complainant and other witnesses.</li><li>Medical examination and properly interpreted medical evidence.</li><li>DNA and other forensic evidence, where available and lawfully obtained.</li><li>Clothing, messages, call records, location information and other digital material.</li><li>Admissions or statements, subject to the rules governing admissibility.</li></ul>
+<h3>Medical evidence: an important caution</h3><p>A medical examination that does not show injury or physical signs does not automatically prove that no sexual abuse occurred. Equally, a medical finding must be interpreted carefully and does not by itself always identify the offender. The evidence must be considered as a whole.</p>
+<p>The National Prosecution Authority's <em>Prosecutors’ Handbook on Sexual Violence</em>, 2nd edition (2025), discusses corroboration, medical evidence, child witnesses, online sexual violence, investigation and trial practice. It is a useful current practice reference.</p>
+<div class="callout"><strong>Fair trial principle:</strong> The prosecution must prove every element beyond reasonable doubt. A victim-centred process and protection of vulnerable witnesses must operate consistently with the rights of the accused.</div>
+`},
+{title:"Applied problem and knowledge check",body:`
+<h3>Practice scenario</h3><p>A sixteen-year-old student's younger cousin tells a trusted adult that a neighbour touched her in a sexual manner. The neighbour denies the allegation. The child's birth record is available, but the medical examination is inconclusive. A message exchange between the neighbour and the child is also recovered.</p>
+<h3>How should the problem be analysed?</h3><ol><li>Establish the complainant's exact age at the time of the alleged conduct.</li><li>Identify the precise conduct alleged and consider whether section 138, section 137 or another provision may apply.</li><li>Identify the elements of each possible offence.</li><li>Assess the child's account, the messages, the medical findings and any other evidence.</li><li>Consider identity, reliability, admissibility and any properly raised defence.</li><li>Reach no conclusion based on the medical report alone.</li></ol>
+<div class="note"><strong>Reminder:</strong> This is an educational hypothetical, not a finding about any real person. The precise charge depends on the facts and current law.</div>
+<h3>Short quiz</h3>
+<div id="quiz"></div><button class="action" id="grade">Check answers</button><div id="score" class="feedback"></div>
+`},
+];
+let current=0;
+let completed=JSON.parse(localStorage.getItem("lbcl2m3done")||"[]");
+const topics=document.getElementById("topics");
+const title=document.getElementById("title"),content=document.getElementById("content");
+function drawMenu(){topics.innerHTML="";lessons.forEach((l,i)=>{let b=document.createElement("button");b.className="topic"+(i===current?" active":"")+(completed.includes(i)?" done":"");b.textContent=(i+1)+". "+l.title;b.onclick=()=>show(i);topics.appendChild(b)});document.getElementById("bar").style.width=(completed.length/lessons.length*100)+"%";document.getElementById("progressText").textContent=completed.length+" of "+lessons.length+" topics completed"}
+function show(i){current=i;let l=lessons[i];document.getElementById("eyebrow").textContent="Topic "+(i+1)+" of "+lessons.length;title.textContent=l.title;content.innerHTML=l.body;document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===lessons.length-1;document.getElementById("mark").textContent=completed.includes(i)?"Completed ✓":"Mark as completed";drawMenu();if(i===9)buildQuiz()}
+document.getElementById("prev").onclick=()=>show(current-1);
+document.getElementById("next").onclick=()=>show(current+1);
+document.getElementById("mark").onclick=()=>{if(!completed.includes(current))completed.push(current);localStorage.setItem("lbcl2m3done",JSON.stringify(completed));show(current)};
+const qs=[
+{q:"Which provision defines rape in the Penal Code?",a:["Section 132","Section 138","Section 159"],c:0,e:"Section 132 defines rape; section 133 provides the punishment."},
+{q:"For defilement under section 138, a child is a person:",a:["Below 18 years for every purpose","Below 16 years for this Part of the Penal Code","Below 21 years"],c:1,e:"Section 131A defines a child for this Part as a person below sixteen."},
+{q:"Does a child's apparent consent provide a defence to defilement under section 138?",a:["Yes, always","No","Only if a parent agrees"],c:1,e:"A child’s apparent consent does not make the prohibited act lawful."},
+{q:"What is the prosecution's standard of proof in a criminal case?",a:["Balance of probabilities","Beyond reasonable doubt","Reasonable suspicion"],c:1,e:"The prosecution must prove every element beyond reasonable doubt."},
+{q:"Does an inconclusive medical examination automatically prove that no abuse occurred?",a:["Yes","No","Only where there are no witnesses"],c:1,e:"Medical findings must be interpreted carefully and considered with all other evidence."}
+];
+function buildQuiz(){let q=document.getElementById("quiz");if(!q||q.dataset.ready)return;q.dataset.ready="1";qs.forEach((x,i)=>{let d=document.createElement("div");d.className="question";d.innerHTML="<strong>"+(i+1)+". "+x.q+"</strong>";x.a.forEach((a,j)=>{let lab=document.createElement("label");lab.innerHTML='<input type="radio" name="q'+i+'" value="'+j+'"> '+a;d.appendChild(lab)});q.appendChild(d)});document.getElementById("grade").onclick=()=>{let score=0;qs.forEach((x,i)=>{let sel=document.querySelector('input[name="q'+i+'"]:checked');let box=document.querySelectorAll(".question")[i];let old=box.querySelector(".explain");if(old)old.remove();let p=document.createElement("p");p.className="explain small";if(sel&&Number(sel.value)===x.c){score++;p.textContent="Correct. "+x.e;p.style.color="#16794b"}else{p.textContent="Review: "+x.e;p.style.color="#9a4b37"}box.appendChild(p)});document.getElementById("score").textContent="You scored "+score+" out of "+qs.length+"."}}
+show(0);
+</script>
+</body>
+</html>
